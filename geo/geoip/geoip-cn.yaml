@@ -1,4 +1,0 @@
-# 需内核 geoip 数据
-# behavior: classical（不支持 MRS，见 README）
-payload:
-  - 'GEOIP,CN'
