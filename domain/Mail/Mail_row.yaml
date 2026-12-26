@@ -2,7 +2,8 @@
 # behavior: domain（DOMAIN-SUFFIX 用 +.domain）
 # 策略在引用处自己指定
 payload:
-  - '+.outlook.com'
+  - 'outlook.live.com'
+  - 'outlook.office365.com'
   - '+.hotmail.com'
   - '+.proton.me'
   - '+.protonmail.com'
