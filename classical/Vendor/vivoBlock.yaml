@@ -1,5 +1,3 @@
-# vivoBlock：拦截厂商拉取数据上报（策略在引用处指定为 REJECT）
-# behavior: classical（不支持 MRS，见 README）
 payload:
   - 'PROCESS-NAME,com.vivo.pie'
   - 'PROCESS-NAME,com.vivo.abe'
