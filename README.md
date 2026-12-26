@@ -40,7 +40,7 @@ mihomo-rules/
 vivoBlock 的作用是拦截厂商在后台拉取数据、偷偷上报的小动作 🍓
 把相关的系统进程和上报域名拦下来，让手机安安静静做自己的事～
 
-18 条 `PROCESS-NAME` + 1 条 `DOMAIN-SUFFIX,vcode-od.vivo.com.cn`，策略不在规则集里写死，
+19 条 `PROCESS-NAME` + 1 条 `DOMAIN-SUFFIX,vcode-od.vivo.com.cn`，策略不在规则集里写死，
 在引用处用 `RULE-SET,vivoBlock,REJECT` 指定就好啦：
 
 - `classical/Vendor/vivoBlock.yaml`：全部 19 条，一份搞定 ✨（classical 不支持 MRS，另有同内容 `.list`）
@@ -62,7 +62,7 @@ vivoBlock 的作用是拦截厂商在后台拉取数据、偷偷上报的小动�
 
 ## 📧 Mail_row（国际邮箱直连）
 
-46 条国际邮箱域名（Gmail、Outlook、Yahoo、Proton 等），domain behavior 双格式，策略在引用处自己指定：
+19 条国际邮箱域名（Gmail、Outlook、Yahoo、Proton 等），domain behavior 双格式，策略在引用处自己指定：
 
 - `domain/Mail/Mail_row.yaml`
 - `domain/Mail/Mail_row.mrs`
