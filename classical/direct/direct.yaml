@@ -1,6 +1,0 @@
-# 示例：直连 classical
-# behavior: classical（不支持 MRS，见 README）
-payload:
-  - 'DOMAIN-SUFFIX,baidu.com'
-  - 'DOMAIN-SUFFIX,qq.com'
-  - 'GEOIP,CN'
