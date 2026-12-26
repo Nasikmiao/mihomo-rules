@@ -1,6 +1,3 @@
-# 邮箱直连规则集 Mail_cn 🌸
-# behavior: domain（DOMAIN-SUFFIX 用 +.domain）
-# 策略在引用处指定：RULE-SET,Mail_cn,DIRECT
 payload:
   - '+.qq.com'
   - '+.163.com'
