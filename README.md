@@ -17,26 +17,50 @@ mihomo 内核的 MRS 二进制格式只支持 `domain` 和 `ipcidr` 两种 behav
 
 ## 🧸 目录结构
 
+一层套一层分类好啦：先按 behavior 分大类，再按用途分子类，文件乖乖住在自己的子类里，
+同名文件只留一份，不重复、不乱放 ♡
+
 ```
 mihomo-rules/
-├── domain/          # behavior: domain（yaml + mrs）🌸
-│   ├── cn/  gfw/  proxy/  direct/  reject/  ai/  streaming/  social/
-│   └── Ads/AdsBlock.{yaml,mrs}        # 广告/统计/追踪器拦截
-├── ip/              # behavior: ipcidr（yaml + mrs）🍬
-│   ├── private/  cn/  telegram/  reject/
-├── geo/             # behavior: classical（yaml + list）🌙
-│   ├── geosite/  geoip/
-├── process/         # behavior: classical（yaml + list）🐾
-│   └── reject/reject-process.{yaml,list}
-├── classical/       # behavior: classical（yaml + list）🎀
-│   └── vivoBlock/vivoBlock.{yaml,list} # 拦截厂商数据上报
-├── scripts/         # 重新生成 mrs 的小脚本
+├── domain/                       # behavior: domain（yaml + mrs）🌸
+│   ├── Ads/                      # 广告 / 统计 / 追踪器拦截
+│   │   ├── Ads.{yaml,mrs}
+│   │   └── AdsBlock.{yaml,mrs}
+│   ├── Region/                   # 地区域名
+│   │   ├── cn.{yaml,mrs}
+│   │   └── gfw.{yaml,mrs}
+│   ├── Routing/                  # 分流策略域名
+│   │   ├── direct.{yaml,mrs}
+│   │   ├── proxy.{yaml,mrs}
+│   │   └── reject.{yaml,mrs}
+│   └── Service/                  # 服务类域名
+│       ├── ai.{yaml,mrs}
+│       ├── social.{yaml,mrs}
+│       └── streaming.{yaml,mrs}
+├── ip/                           # behavior: ipcidr（yaml + mrs）🍬
+│   ├── Region/cn-ip.{yaml,mrs}           # 地区 IP 段
+│   ├── Reserved/private.{yaml,mrs}       # 私有 / 保留地址
+│   ├── Routing/reject-ip.{yaml,mrs}      # 分流策略 IP 段
+│   └── Service/telegram-ip.{yaml,mrs}    # 服务类 IP 段
+├── geo/                          # behavior: classical（yaml + list）🌙
+│   ├── geosite/                  # GEOSITE 规则
+│   │   ├── geosite-cn.{yaml,list}
+│   │   ├── geosite-gfw.{yaml,list}
+│   │   └── geosite-private.{yaml,list}
+│   └── geoip/                    # GEOIP 规则
+│       ├── geoip-cn.{yaml,list}
+│       └── geoip-private.{yaml,list}
+├── process/                      # behavior: classical（yaml + list）🐾
+│   └── Routing/reject-process.{yaml,list}  # 进程分流
+├── classical/                    # behavior: classical（yaml + list）🎀
+│   └── Vendor/vivoBlock.{yaml,list}        # 拦截厂商数据上报
+├── scripts/                      # 重新生成 mrs 的小脚本
 ├── README.md
-└── LICENSE          # GPL-3.0
+└── LICENSE                       # GPL-3.0
 ```
 
 标注“示例”的规则集只有少量条目，是演示格式用的，不是完整列表哦；
-`ip/private` 是真实可用的私有/保留地址段 ♡
+`ip/Reserved/private` 是真实可用的私有/保留地址段 ♡
 
 ## 📱 vivoBlock（让厂商上报乖乖停下 🌸）
 
@@ -46,7 +70,7 @@ vivoBlock 的作用是拦截厂商在后台拉取数据、偷偷上报的小动�
 18 条 `PROCESS-NAME` + 1 条 `DOMAIN-SUFFIX,vcode-od.vivo.com.cn`，策略不在规则集里写死，
 在引用处用 `RULE-SET,vivoBlock,REJECT` 指定就好啦：
 
-- `classical/vivoBlock/vivoBlock.yaml`：全部 19 条，一份搞定 ✨（classical 不支持 MRS，另有同内容 `.list`）
+- `classical/Vendor/vivoBlock.yaml`：全部 19 条，一份搞定 ✨（classical 不支持 MRS，另有同内容 `.list`）
 
 ## 🚫 AdsBlock（广告 / 统计 / 追踪器）
 
@@ -82,7 +106,7 @@ rules:
 
 ```bash
 ./mihomo convert-ruleset domain yaml domain/Ads/AdsBlock.yaml domain/Ads/AdsBlock.mrs
-./mihomo convert-ruleset ipcidr yaml ip/private/private.yaml ip/private/private.mrs
+./mihomo convert-ruleset ipcidr yaml ip/Reserved/private.yaml ip/Reserved/private.mrs
 # 或运行 scripts/build-mrs.sh，一键处理 domain/ 与 ip/ 下全部 yaml
 ```
 
