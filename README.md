@@ -3,7 +3,7 @@
 > 粉粉嫩嫩的规则集小窝，欢迎来串门呀 (˶ᵔᵕᵔ˶) ♡
 
 个人存放、所有人都可以调用的 **mihomo（Clash Meta）内核规则集** 仓库 🍓
-只放自己真正用的两个规则集，干干净净，不堆示例～
+只放自己真正用的规则集，干干净净，不堆示例～
 
 ---
 
@@ -23,8 +23,10 @@ mihomo 内核的 MRS 二进制格式只支持 `domain` 和 `ipcidr` 两种 behav
 ```
 mihomo-rules/
 ├── domain/                       # behavior: domain（yaml + mrs）🌸
-│   └── Ads/                      # 广告 / 统计 / 追踪器拦截
-│       └── TrackBlock.{yaml,mrs}
+│   ├── Ads/                      # 广告 / 统计 / 追踪器拦截
+│   │   └── TrackBlock.{yaml,mrs}
+│   └── Service/                  # 服务类域名
+│       └── Mail_cn.{yaml,mrs} # 邮箱直连
 ├── classical/                    # behavior: classical（yaml + list）🎀
 │   └── Vendor/vivoBlock.{yaml,list}        # 拦截厂商数据上报
 ├── scripts/                      # 重新生成 mrs 的小脚本
@@ -48,6 +50,14 @@ vivoBlock 的作用是拦截厂商在后台拉取数据、偷偷上报的小动�
 
 - `domain/Ads/TrackBlock.yaml`
 - `domain/Ads/TrackBlock.mrs`
+
+## 📧 Mail_cn（邮箱直连）
+
+13 条中国邮箱域名，domain behavior 双格式。
+策略在引用处指定直连：`RULE-SET,Mail_cn,DIRECT`：
+
+- `domain/Mail/Mail_cn.yaml`
+- `domain/Mail/Mail_cn.mrs`
 
 ## 💗 使用方法（rule-providers 示例）
 
@@ -76,6 +86,7 @@ rules:
 
 ```bash
 ./mihomo convert-ruleset domain yaml domain/Ads/TrackBlock.yaml domain/Ads/TrackBlock.mrs
+./mihomo convert-ruleset domain yaml domain/Mail/Mail_cn.yaml domain/Mail/Mail_cn.mrs
 # 或运行 scripts/build-mrs.sh，一键处理 domain/ 下全部 yaml
 ```
 
