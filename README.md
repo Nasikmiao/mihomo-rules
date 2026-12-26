@@ -25,7 +25,7 @@ mihomo-rules/
 ├── domain/                       # behavior: domain（yaml + mrs）🌸
 │   ├── Ads/                      # 广告 / 统计 / 追踪器拦截
 │   │   ├── Ads.{yaml,mrs}
-│   │   └── AdsBlock.{yaml,mrs}
+│   │   └── TrackBlock.{yaml,mrs}
 │   ├── Region/                   # 地区域名
 │   │   ├── cn.{yaml,mrs}
 │   │   └── gfw.{yaml,mrs}
@@ -72,30 +72,30 @@ vivoBlock 的作用是拦截厂商在后台拉取数据、偷偷上报的小动�
 
 - `classical/Vendor/vivoBlock.yaml`：全部 19 条，一份搞定 ✨（classical 不支持 MRS，另有同内容 `.list`）
 
-## 🚫 AdsBlock（广告 / 统计 / 追踪器）
+## 🚫 TrackBlock（广告 / 统计 / 追踪器）
 
 57 条广告、统计、追踪器域名，domain behavior 双格式：
 
-- `domain/Ads/AdsBlock.yaml`
-- `domain/Ads/AdsBlock.mrs`
+- `domain/Ads/TrackBlock.yaml`
+- `domain/Ads/TrackBlock.mrs`
 
 ## 💗 使用方法（rule-providers 示例）
 
-以 AdsBlock 为例，其他规则集照着换名字和路径就好啦～
+以 TrackBlock 为例，其他规则集照着换名字和路径就好啦～
 MRS 必须写 `format: mrs`，behavior 要和文件类型对上哦～
 
 ```yaml
 rule-providers:
-  AdsBlock:
+  TrackBlock:
     type: http
     behavior: domain
     format: mrs
-    url: "https://raw.githubusercontent.com/Nasikmiao/mihomo-rules/main/domain/Ads/AdsBlock.mrs"
-    path: ./ruleset/AdsBlock.mrs
+    url: "https://raw.githubusercontent.com/Nasikmiao/mihomo-rules/main/domain/Ads/TrackBlock.mrs"
+    path: ./ruleset/TrackBlock.mrs
     interval: 86400
 
 rules:
-  - RULE-SET,AdsBlock,REJECT
+  - RULE-SET,TrackBlock,REJECT
   - MATCH,PROXY
 ```
 
@@ -105,7 +105,7 @@ rules:
 ## 🔧 重新生成 MRS
 
 ```bash
-./mihomo convert-ruleset domain yaml domain/Ads/AdsBlock.yaml domain/Ads/AdsBlock.mrs
+./mihomo convert-ruleset domain yaml domain/Ads/TrackBlock.yaml domain/Ads/TrackBlock.mrs
 ./mihomo convert-ruleset ipcidr yaml ip/Reserved/private.yaml ip/Reserved/private.mrs
 # 或运行 scripts/build-mrs.sh，一键处理 domain/ 与 ip/ 下全部 yaml
 ```
