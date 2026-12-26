@@ -1,6 +1,3 @@
-# 广告 / 统计 / 追踪器拦截规则集 TrackBlock 🌸
-# behavior: domain（DOMAIN-SUFFIX 用 +.domain，DOMAIN 用精确域名）
-# 策略在引用处指定：RULE-SET,TrackBlock,REJECT
 payload:
   - '+.adtrafficquality.google'
   - '+.doubleclick.net'
