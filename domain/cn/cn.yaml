@@ -1,8 +1,0 @@
-# 示例：中国大陆常用域名，非完整列表
-# behavior: domain
-payload:
-  - '+.baidu.com'
-  - '+.qq.com'
-  - '+.taobao.com'
-  - '+.jd.com'
-  - '+.bilibili.com'

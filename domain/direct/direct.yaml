@@ -1,5 +1,0 @@
-# 示例：直连域名
-# behavior: domain
-payload:
-  - '+.baidu.com'
-  - '+.qq.com'
