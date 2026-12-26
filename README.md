@@ -23,49 +23,17 @@ mihomo 内核的 MRS 二进制格式只支持 `domain` 和 `ipcidr` 两种 behav
 ```
 mihomo-rules/
 ├── domain/                       # behavior: domain（yaml + mrs）🌸
-│   ├── Ads/                      # 广告 / 统计 / 追踪器拦截
+│   ├── Ads/
 │   │   └── TrackBlock.{yaml,mrs}
-│   └── Mail/                     # 邮箱直连
+│   └── Mail/
 │       ├── Mail_cn.{yaml,mrs}
 │       └── Mail_row.{yaml,mrs}
 ├── classical/                    # behavior: classical（yaml + list）🎀
-│   └── Vendor/vivoBlock.{yaml,list}        # 拦截厂商数据上报
+│   └── Vendor/vivoBlock.{yaml,list}
 ├── scripts/                      # 重新生成 mrs 的小脚本
 ├── README.md
 └── LICENSE                       # GPL-3.0
 ```
-
-## 📱 vivoBlock（让厂商上报乖乖停下 🌸）
-
-vivoBlock 的作用是拦截厂商在后台拉取数据、偷偷上报的小动作 🍓
-把相关的系统进程和上报域名拦下来，让手机安安静静做自己的事～
-
-19 条 `PROCESS-NAME` + 1 条 `DOMAIN-SUFFIX,vcode-od.vivo.com.cn`，策略不在规则集里写死，
-在引用处用 `RULE-SET,vivoBlock,REJECT` 指定就好啦：
-
-- `classical/Vendor/vivoBlock.yaml`：全部 19 条，一份搞定 ✨（classical 不支持 MRS，另有同内容 `.list`）
-
-## 🚫 TrackBlock（广告 / 统计 / 追踪器）
-
-78 条广告、统计、追踪器域名，domain behavior 双格式：
-
-- `domain/Ads/TrackBlock.yaml`
-- `domain/Ads/TrackBlock.mrs`
-
-## 📧 Mail_cn（邮箱直连）
-
-13 条中国邮箱域名，domain behavior 双格式。
-策略在引用处指定直连：`RULE-SET,Mail_cn,DIRECT`：
-
-- `domain/Mail/Mail_cn.yaml`
-- `domain/Mail/Mail_cn.mrs`
-
-## 📧 Mail_row（国际邮箱直连）
-
-19 条国际邮箱域名（Gmail、Outlook、Yahoo、Proton 等），domain behavior 双格式，策略在引用处自己指定：
-
-- `domain/Mail/Mail_row.yaml`
-- `domain/Mail/Mail_row.mrs`
 
 ## 💗 使用方法（rule-providers 示例）
 
