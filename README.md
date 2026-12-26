@@ -21,17 +21,15 @@ mihomo 内核的 MRS 二进制格式只支持 `domain` 和 `ipcidr` 两种 behav
 mihomo-rules/
 ├── domain/          # behavior: domain（yaml + mrs）🌸
 │   ├── cn/  gfw/  proxy/  direct/  reject/  ai/  streaming/  social/
-│   ├── Ads/AdsBlock.{yaml,mrs}        # 广告/统计/追踪器拦截
-│   └── vivoBlock/vivoBlock.{yaml,mrs}  # 厂商上报域名拦截
+│   └── Ads/AdsBlock.{yaml,mrs}        # 广告/统计/追踪器拦截
 ├── ip/              # behavior: ipcidr（yaml + mrs）🍬
 │   ├── private/  cn/  telegram/  reject/
 ├── geo/             # behavior: classical（yaml + list）🌙
 │   ├── geosite/  geoip/
 ├── process/         # behavior: classical（yaml + list）🐾
-│   └── vivoBlock/vivoBlock.{yaml,list}
+│   └── reject/reject-process.{yaml,list}
 ├── classical/       # behavior: classical（yaml + list）🎀
-│   ├── vivoBlock/vivoBlock.{yaml,list} # 拦截厂商数据上报
-│   └── direct/  proxy/  reject/
+│   └── vivoBlock/vivoBlock.{yaml,list} # 拦截厂商数据上报
 ├── scripts/         # 重新生成 mrs 的小脚本
 ├── README.md
 └── LICENSE          # GPL-3.0
@@ -48,9 +46,7 @@ vivoBlock 的作用是拦截厂商在后台拉取数据、偷偷上报的小动�
 18 条 `PROCESS-NAME` + 1 条 `DOMAIN-SUFFIX,vcode-od.vivo.com.cn`，策略不在规则集里写死，
 在引用处用 `RULE-SET,vivoBlock,REJECT` 指定就好啦：
 
-- `classical/vivoBlock/vivoBlock.yaml`：全部 19 条，一份搞定 ✨
-- `process/vivoBlock/vivoBlock.yaml`：仅 18 条 PROCESS-NAME
-- `domain/vivoBlock/vivoBlock.yaml` / `.mrs`：仅域名部分，可以用 MRS
+- `classical/vivoBlock/vivoBlock.yaml`：全部 19 条，一份搞定 ✨（classical 不支持 MRS，另有同内容 `.list`）
 
 ## 🚫 AdsBlock（广告 / 统计 / 追踪器）
 
