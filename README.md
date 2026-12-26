@@ -21,8 +21,8 @@ mihomo 内核的 MRS 二进制格式只支持 `domain` 和 `ipcidr` 两种 behav
 mihomo-rules/
 ├── domain/          # behavior: domain（yaml + mrs）🌸
 │   ├── cn/  gfw/  proxy/  direct/  reject/  ai/  streaming/  social/
-│   ├── ads/adsBlock.{yaml,mrs}        # 广告/统计/追踪器拦截
-│   └── vivoBlock/vivoBlock.{yaml,mrs}  # vivo 域名拒绝
+│   ├── Ads/AdsBlock.{yaml,mrs}        # 广告/统计/追踪器拦截
+│   └── vivoBlock/vivoBlock.{yaml,mrs}  # 厂商上报域名拦截
 ├── ip/              # behavior: ipcidr（yaml + mrs）🍬
 │   ├── private/  cn/  telegram/  reject/
 ├── geo/             # behavior: classical（yaml + list）🌙
@@ -30,7 +30,7 @@ mihomo-rules/
 ├── process/         # behavior: classical（yaml + list）🐾
 │   └── vivoBlock/vivoBlock.{yaml,list}
 ├── classical/       # behavior: classical（yaml + list）🎀
-│   ├── vivoBlock/vivoBlock.{yaml,list} # vivo/iQOO 全部拒绝规则
+│   ├── vivoBlock/vivoBlock.{yaml,list} # 拦截厂商数据上报
 │   └── direct/  proxy/  reject/
 ├── scripts/         # 重新生成 mrs 的小脚本
 ├── README.md
@@ -40,7 +40,10 @@ mihomo-rules/
 标注“示例”的规则集只有少量条目，是演示格式用的，不是完整列表哦；
 `ip/private` 是真实可用的私有/保留地址段 ♡
 
-## 📱 vivoBlock（vivo / iQOO 拒绝规则）
+## 📱 vivoBlock（让厂商上报乖乖停下 🌸）
+
+vivoBlock 的作用是拦截厂商在后台拉取数据、偷偷上报的小动作 🍓
+把相关的系统进程和上报域名拦下来，让手机安安静静做自己的事～
 
 18 条 `PROCESS-NAME` + 1 条 `DOMAIN-SUFFIX,vcode-od.vivo.com.cn`，策略不在规则集里写死，
 在引用处用 `RULE-SET,vivoBlock,REJECT` 指定就好啦：
@@ -49,68 +52,30 @@ mihomo-rules/
 - `process/vivoBlock/vivoBlock.yaml`：仅 18 条 PROCESS-NAME
 - `domain/vivoBlock/vivoBlock.yaml` / `.mrs`：仅域名部分，可以用 MRS
 
-## 🚫 adsBlock（广告 / 统计 / 追踪器）
+## 🚫 AdsBlock（广告 / 统计 / 追踪器）
 
-55 条广告、统计、追踪器域名，domain behavior 双格式：
+57 条广告、统计、追踪器域名，domain behavior 双格式：
 
-- `domain/ads/adsBlock.yaml`
-- `domain/ads/adsBlock.mrs`
+- `domain/Ads/AdsBlock.yaml`
+- `domain/Ads/AdsBlock.mrs`
 
 ## 💗 使用方法（rule-providers 示例）
 
+以 AdsBlock 为例，其他规则集照着换名字和路径就好啦～
 MRS 必须写 `format: mrs`，behavior 要和文件类型对上哦～
 
 ```yaml
 rule-providers:
-  vivoBlock:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Nasikmiao/mihomo-rules/main/classical/vivoBlock/vivoBlock.yaml"
-    path: ./ruleset/vivoBlock.yaml
-    interval: 86400
-  vivoBlock-domain:
+  AdsBlock:
     type: http
     behavior: domain
     format: mrs
-    url: "https://raw.githubusercontent.com/Nasikmiao/mihomo-rules/main/domain/vivoBlock/vivoBlock.mrs"
-    path: ./ruleset/vivoBlock-domain.mrs
-    interval: 86400
-  adsBlock:
-    type: http
-    behavior: domain
-    format: mrs
-    url: "https://raw.githubusercontent.com/Nasikmiao/mihomo-rules/main/domain/ads/adsBlock.mrs"
-    path: ./ruleset/adsBlock.mrs
-    interval: 86400
-  cn-domain:
-    type: http
-    behavior: domain
-    format: mrs
-    url: "https://raw.githubusercontent.com/Nasikmiao/mihomo-rules/main/domain/cn/cn.mrs"
-    path: ./ruleset/cn.mrs
-    interval: 86400
-  private-ip:
-    type: http
-    behavior: ipcidr
-    format: mrs
-    url: "https://raw.githubusercontent.com/Nasikmiao/mihomo-rules/main/ip/private/private.mrs"
-    path: ./ruleset/private.mrs
-    interval: 86400
-  geosite-cn:
-    type: http
-    behavior: classical
-    format: yaml
-    url: "https://raw.githubusercontent.com/Nasikmiao/mihomo-rules/main/geo/geosite/geosite-cn.yaml"
-    path: ./ruleset/geosite-cn.yaml
+    url: "https://raw.githubusercontent.com/Nasikmiao/mihomo-rules/main/domain/Ads/AdsBlock.mrs"
+    path: ./ruleset/AdsBlock.mrs
     interval: 86400
 
 rules:
-  - RULE-SET,vivoBlock,REJECT
-  - RULE-SET,adsBlock,REJECT
-  - RULE-SET,private-ip,DIRECT,no-resolve
-  - RULE-SET,cn-domain,DIRECT
-  - RULE-SET,geosite-cn,DIRECT
+  - RULE-SET,AdsBlock,REJECT
   - MATCH,PROXY
 ```
 
@@ -120,7 +85,7 @@ rules:
 ## 🔧 重新生成 MRS
 
 ```bash
-./mihomo convert-ruleset domain yaml domain/ads/adsBlock.yaml domain/ads/adsBlock.mrs
+./mihomo convert-ruleset domain yaml domain/Ads/AdsBlock.yaml domain/Ads/AdsBlock.mrs
 ./mihomo convert-ruleset ipcidr yaml ip/private/private.yaml ip/private/private.mrs
 # 或运行 scripts/build-mrs.sh，一键处理 domain/ 与 ip/ 下全部 yaml
 ```
