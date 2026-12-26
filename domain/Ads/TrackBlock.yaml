@@ -59,3 +59,4 @@ payload:
   - 'log.pinterest.com'
   - 'analytics.pointdrive.linkedin.com'
   - 'ads.linkedin.com'
+  - 'advice-ads.s3.amazonaws.com'
