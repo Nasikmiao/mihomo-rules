@@ -46,7 +46,7 @@ vivoBlock 的作用是拦截厂商在后台拉取数据、偷偷上报的小动�
 
 ## 🚫 TrackBlock（广告 / 统计 / 追踪器）
 
-68 条广告、统计、追踪器域名，domain behavior 双格式：
+78 条广告、统计、追踪器域名，domain behavior 双格式：
 
 - `domain/Ads/TrackBlock.yaml`
 - `domain/Ads/TrackBlock.mrs`
