@@ -27,7 +27,7 @@ mihomo-rules/
 │   │   └── TrackBlock.{yaml,mrs}
 │   └── Mail/                     # 邮箱直连
 │       ├── Mail_cn.{yaml,mrs}
-│       └── Mail_intl.{yaml,mrs}
+│       └── Mail_row.{yaml,mrs}
 ├── classical/                    # behavior: classical（yaml + list）🎀
 │   └── Vendor/vivoBlock.{yaml,list}        # 拦截厂商数据上报
 ├── scripts/                      # 重新生成 mrs 的小脚本
@@ -60,12 +60,12 @@ vivoBlock 的作用是拦截厂商在后台拉取数据、偷偷上报的小动�
 - `domain/Mail/Mail_cn.yaml`
 - `domain/Mail/Mail_cn.mrs`
 
-## 📧 Mail_intl（国际邮箱直连）
+## 📧 Mail_row（国际邮箱直连）
 
 46 条国际邮箱域名（Gmail、Outlook、Yahoo、Proton 等），domain behavior 双格式，策略在引用处自己指定：
 
-- `domain/Mail/Mail_intl.yaml`
-- `domain/Mail/Mail_intl.mrs`
+- `domain/Mail/Mail_row.yaml`
+- `domain/Mail/Mail_row.mrs`
 
 ## 💗 使用方法（rule-providers 示例）
 
