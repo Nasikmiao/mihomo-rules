@@ -18,3 +18,4 @@ PROCESS-NAME,com.vivo.permissionmanager
 PROCESS-NAME,com.android.packageinstaller
 DOMAIN-SUFFIX,vcode-od.vivo.com.cn
 PROCESS-NAME,com.vivo.basemanager
+PROCESS-NAME,com.vivo.healthservice
